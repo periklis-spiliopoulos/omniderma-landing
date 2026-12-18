@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "omniderma\\.health" }],
+      "destination": "https://www.omniderma.health/:path",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/app-manual/index.html",
+      "destination": "/app-manual/",
+      "permanent": true
+    },
+    {
+      "source": "/legal/index.html",
+      "destination": "/legal/",
+      "permanent": true
+    },
+    {
+      "source": "/app-manual",
+      "destination": "/app-manual/",
+      "permanent": true
+    },
+    {
+      "source": "/legal",
+      "destination": "/legal/",
+      "permanent": true
+    }
+  ]
+}

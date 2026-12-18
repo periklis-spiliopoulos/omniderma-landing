@@ -209,11 +209,15 @@ test("the existing email recipients, subject, body, and scroll navigation remain
   assert.doesNotMatch(html, /core_request_clicked|gtag_report_conversion|gtag\(/);
 });
 
-test("every inline script in the public site parses", () => {
+test("inline JavaScript and JSON-LD in the public site parse", () => {
   for (const file of ["index.html", "legal/index.html", "app-manual/index.html"]) {
     const content = fs.readFileSync(path.join(root, file), "utf8");
-    for (const match of content.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) {
-      new vm.Script(match[1], { filename: file });
+    for (const match of content.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/\btype=["']application\/ld\+json["']/i.test(match[1])) {
+        JSON.parse(match[2]);
+      } else {
+        new vm.Script(match[2], { filename: file });
+      }
     }
   }
 });

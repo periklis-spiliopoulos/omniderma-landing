@@ -1,0 +1,6 @@
+# Public landing website: preserve the previous unrestricted crawl policy.
+# This also leaves model-training crawler permissions unchanged.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.omniderma.health/sitemap.xml
